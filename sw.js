@@ -1,9 +1,12 @@
-const CACHE_NAME = 'bp722-cache-v1';
+const CACHE_NAME = 'bp722-cache-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {

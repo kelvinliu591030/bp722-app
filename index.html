@@ -10,6 +10,8 @@
   <meta name="description" content="專為病人設計的 722 原則居家血壓記錄 App：連續 7 天、早晚 2 回、每回量 2 次間隔 1 分鐘，免登入本機儲存，附回診醫師報表與趨勢圖。" />
   <title>722 血壓日記 — 居家血壓記錄小幫手</title>
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <style>
     :root {
@@ -1626,6 +1628,124 @@
         break-inside: avoid;
       }
     }
+
+    /* LINE In-App Browser Notice & Add-to-Home-Screen Card */
+    .inapp-banner {
+      background: #FFF7ED;
+      border: 1.5px solid #FDBA74;
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      color: #7C2D12;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .inapp-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      margin-bottom: 5px;
+    }
+
+    .inapp-banner p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .inapp-close {
+      appearance: none;
+      border: none;
+      background: rgba(124, 45, 18, 0.1);
+      color: #7C2D12;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .install-card {
+      background: linear-gradient(135deg, #E8F6F4 0%, #FFFFFF 100%);
+      border: 1.5px solid #99DDD3;
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .install-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .install-card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+    }
+
+    .install-card-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary-ink);
+      margin: 0 0 2px;
+    }
+
+    .install-card-sub {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .install-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .install-guide-box {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+    }
+
+    .install-guide-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-ink);
+      margin-bottom: 8px;
+    }
+
+    .install-steps-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .install-steps-list li {
+      margin-bottom: 6px;
+    }
+
+    .install-steps-list li:last-child {
+      margin-bottom: 0;
+    }
   </style>
 </head>
 <body>
@@ -1658,6 +1778,15 @@
   </header>
 
   <main class="container">
+    <!-- LINE / In-App Browser Auto Detector Banner -->
+    <div class="inapp-banner no-print" id="inapp-banner" style="display:none;" role="region" aria-label="瀏覽器切換提醒">
+      <div class="inapp-banner-head">
+        <span>⚠️ 建議改用手機原本的瀏覽器開啟</span>
+        <button type="button" class="inapp-close" id="btn-close-inapp">我知道了</button>
+      </div>
+      <p id="inapp-banner-desc"></p>
+    </div>
+
     <!-- ==================== SCREEN 1: HOME ==================== -->
     <section id="screen-home" class="screen active" aria-label="首頁與今日進度">
       <div class="hero-greeting">
@@ -1695,6 +1824,21 @@
             <div class="period-unit">點此開始量測 →</div>
           </div>
         </button>
+      </div>
+
+      <!-- Add-to-Home-Screen Guided Card (auto-hides when already installed as standalone App) -->
+      <div class="install-card no-print" id="install-card" style="display:none;">
+        <div class="install-card-top">
+          <img src="./icon-192.png" alt="722 血壓日記圖示" class="install-card-icon" />
+          <div style="min-width:0;">
+            <div class="install-card-title">把 722 血壓日記放到手機桌面</div>
+            <p class="install-card-sub" id="install-card-sub">像一般 App 一樣一點就開，免找網址、離線也能記血壓。</p>
+          </div>
+        </div>
+        <div class="install-card-actions">
+          <button type="button" class="btn btn-teal btn-sm" id="btn-install-action" style="flex:1;">📲 放到手機桌面</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-install-dismiss">之後再說</button>
+        </div>
       </div>
 
       <!-- Demo Mode Prompt (visible when empty or when demo data is active) -->
@@ -2173,10 +2317,12 @@
       </table>
 
       <h3 style="margin:0 0 6px; font-size:0.98rem;">把本工具加到手機桌面（像 App 一樣用）</h3>
-      <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:0.86rem; margin-bottom:16px; color:var(--text-secondary);">
-        <p style="margin:0 0 6px;"><strong>iPhone（Safari）</strong>：點選下方「分享」圖示（方框加向上箭頭）→ 選擇「加入主畫面」→ 按右上角「新增」。</p>
-        <p style="margin:0;"><strong>Android（Chrome）</strong>：點選右上角「⋮」選單 → 選擇「加到主畫面」或「安裝應用程式」。</p>
+      <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:0.86rem; margin-bottom:10px; color:var(--text-secondary);">
+        <p style="margin:0 0 6px;"><strong>⚠️ 若從 LINE 點開</strong>：請先點右下角（iPhone）或右上角「⋮」（Android）選擇「以預設瀏覽器開啟」。</p>
+        <p style="margin:0 0 6px;"><strong>iPhone（Safari）</strong>：點選「分享」（方框加向上箭頭）→ 往下滑或點「更多」→「加入主畫面」→「新增」。</p>
+        <p style="margin:0;"><strong>Android（Chrome）</strong>：點選右上角「⋮」→「加到主畫面」或「安裝應用程式」→「新增／安裝」。</p>
       </div>
+      <button type="button" class="btn btn-teal btn-sm btn-block" id="btn-guide-open-install" style="margin-bottom:16px;">📲 查看詳細加入桌面圖文步驟</button>
 
       <h3 style="margin:0 0 8px; font-size:0.98rem;">資料管理與示範模式</h3>
       <div style="display:flex; flex-direction:column; gap:8px;">
@@ -2187,6 +2333,38 @@
           <input type="file" id="input-restore-json" accept="application/json" style="display:none;" />
         </label>
         <button type="button" class="btn btn-danger-soft btn-sm" id="btn-clear-all">清除全部本機紀錄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add to Home Screen Guide Modal -->
+  <div class="modal-backdrop" id="modal-install" role="dialog" aria-modal="true" aria-labelledby="modal-install-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="modal-install-title">📲 放到手機桌面（3 步驟）</h2>
+        <button type="button" class="close-btn" id="btn-close-install" aria-label="關閉">✕</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.9rem; color:var(--text-secondary);">
+        放到手機桌面後，就會出現綠色愛心「<strong>722血壓日記</strong>」圖示，以後一點就開、不佔空間也不用找網址！
+      </p>
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="install-guide-box" id="install-steps-ios">
+          <div class="install-guide-title">📱 iPhone（請使用 Safari 開啟）</div>
+          <ol class="install-steps-list">
+            <li>若從 LINE 點開，先按右下角選<strong>「以預設瀏覽器開啟」</strong>。</li>
+            <li>點 Safari 下方的<strong>「分享」</strong>圖示（方框加向上箭頭 ⬆️；若看到「⋯」選單，先點選裡面的<strong>「分享」</strong>）。</li>
+            <li>往下滑（或點<strong>「更多」</strong>）選擇<strong>「加入主畫面」</strong> → 按右上角<strong>「新增」</strong>即完成！</li>
+          </ol>
+        </div>
+
+        <div class="install-guide-box" id="install-steps-android">
+          <div class="install-guide-title">🤖 Android（請使用 Chrome 開啟）</div>
+          <ol class="install-steps-list">
+            <li>若從 LINE 點開，先按右上角<strong>「⋮」</strong>→ 選<strong>「以其他應用程式開啟（Chrome）」</strong>。</li>
+            <li>點 Chrome 右上角<strong>「⋮」</strong>三個點選單。</li>
+            <li>選擇<strong>「加到主畫面」</strong>或<strong>「安裝應用程式」</strong> → 按<strong>「新增／安裝」</strong>即完成！</li>
+          </ol>
+        </div>
       </div>
     </div>
   </div>
@@ -3644,9 +3822,148 @@
         });
       }
 
+      // ---------- LINE In-App Browser & Add-to-Home-Screen Helper ----------
+      function initInstallAndBrowserHelpers() {
+        const ua = navigator.userAgent || '';
+        const isStandalone =
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true;
+        const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const isAndroid = /Android/i.test(ua);
+        const isLine = /Line\//i.test(ua);
+        const isInApp = isLine || /FBAN|FBAV|Instagram/i.test(ua);
+
+        const inappBanner = document.getElementById('inapp-banner');
+        const inappDesc = document.getElementById('inapp-banner-desc');
+        const installCard = document.getElementById('install-card');
+        const installBtn = document.getElementById('btn-install-action');
+        const installSub = document.getElementById('install-card-sub');
+        const installModal = document.getElementById('modal-install');
+
+        let deferredPrompt = null;
+
+        // 1. In-App Browser (LINE / FB / IG) gentle warning
+        if (isInApp && !isStandalone && inappBanner) {
+          inappBanner.style.display = 'block';
+          if (isIOS) {
+            inappDesc.innerHTML = '您目前正在 ' + (isLine ? '<strong>LINE</strong>' : 'App 內建瀏覽器') + ' 中開啟，無法加入桌面。請點畫面<strong>右下角圖示</strong> → 選<strong>「以預設瀏覽器開啟（Safari）」</strong>，即可加到桌面並更安心保存紀錄！';
+          } else {
+            inappDesc.innerHTML = '您目前正在 ' + (isLine ? '<strong>LINE</strong>' : 'App 內建瀏覽器') + ' 中開啟，無法加入桌面。請點畫面<strong>右上角「⋮」</strong> → 選<strong>「以其他應用程式開啟（Chrome）」</strong>，即可一鍵安裝到桌面！';
+          }
+        }
+
+        const btnCloseInapp = document.getElementById('btn-close-inapp');
+        if (btnCloseInapp && inappBanner) {
+          btnCloseInapp.addEventListener('click', () => { inappBanner.style.display = 'none'; });
+        }
+
+        // 2. Home screen Install Card (hidden when already installed or dismissed)
+        function updateInstallCardVisibility() {
+          if (!installCard) return;
+          if (isStandalone || prefs.installDismissed) {
+            installCard.style.display = 'none';
+            return;
+          }
+          installCard.style.display = 'flex';
+          if (deferredPrompt) {
+            installSub.textContent = '點一下就能把綠色 722 圖示放到手機桌面，免下載商店 App、打開就是全螢幕。';
+            installBtn.textContent = '📲 一鍵安裝到手機桌面';
+          } else if (isIOS) {
+            installSub.textContent = '加到 iPhone 主畫面後，桌面會有專屬「722血壓日記」圖示，長輩一點就能量！';
+            installBtn.textContent = '📲 看 3 步驟加入 iPhone 桌面';
+          } else if (isAndroid) {
+            installSub.textContent = '加到 Android 桌面後就像一般 App 一樣方便，免記網址、離線也能開！';
+            installBtn.textContent = '📲 看 3 步驟加到手機桌面';
+          } else {
+            installSub.textContent = '用手機開啟並加入主畫面，每天早晚一點就能輕鬆記血壓。';
+            installBtn.textContent = '📲 查看加入手機桌面步驟';
+          }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          updateInstallCardVisibility();
+        });
+
+        window.addEventListener('appinstalled', () => {
+          deferredPrompt = null;
+          if (installCard) installCard.style.display = 'none';
+          showToast('🎉 已安裝到手機桌面！之後可以直接從桌面點開使用');
+        });
+
+        function openInstallModal() {
+          if (!installModal) return;
+          const iosBox = document.getElementById('install-steps-ios');
+          const androidBox = document.getElementById('install-steps-android');
+          if (iosBox && androidBox) {
+            if (isIOS) {
+              iosBox.style.order = '1';
+              androidBox.style.order = '2';
+            } else {
+              androidBox.style.order = '1';
+              iosBox.style.order = '2';
+            }
+          }
+          installModal.classList.add('open');
+        }
+
+        if (installBtn) {
+          installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+              try {
+                deferredPrompt.prompt();
+                const choice = await deferredPrompt.userChoice;
+                if (choice && choice.outcome === 'accepted') {
+                  deferredPrompt = null;
+                  if (installCard) installCard.style.display = 'none';
+                }
+              } catch (err) {
+                openInstallModal();
+              }
+            } else {
+              openInstallModal();
+            }
+          });
+        }
+
+        const btnDismissInstall = document.getElementById('btn-install-dismiss');
+        if (btnDismissInstall) {
+          btnDismissInstall.addEventListener('click', () => {
+            prefs.installDismissed = true;
+            safeSet(PREFS_KEY, prefs);
+            if (installCard) installCard.style.display = 'none';
+            showToast('已暫時隱藏，隨時可在右上角「衛教說明」查看教學');
+          });
+        }
+
+        const btnCloseInstall = document.getElementById('btn-close-install');
+        if (btnCloseInstall && installModal) {
+          btnCloseInstall.addEventListener('click', () => installModal.classList.remove('open'));
+          installModal.addEventListener('click', (e) => {
+            if (e.target.id === 'modal-install') installModal.classList.remove('open');
+          });
+        }
+
+        const btnGuideInstall = document.getElementById('btn-guide-open-install');
+        if (btnGuideInstall) {
+          btnGuideInstall.addEventListener('click', () => {
+            document.getElementById('modal-guide').classList.remove('open');
+            if (deferredPrompt) {
+              installBtn.click();
+            } else {
+              openInstallModal();
+            }
+          });
+        }
+
+        updateInstallCardVisibility();
+      }
+
       // Initial render
       applyPrefs();
       renderHome();
+      initInstallAndBrowserHelpers();
     })();
   </script>
 </body>
