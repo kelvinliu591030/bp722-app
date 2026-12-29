@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="722 血壓小幫手">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M256 392C256 392 116 304 116 202C116 149 157 110 206 110C235 110 250 126 256 140C262 126 277 110 306 110C355 110 396 149 396 202C396 304 256 392 256 392Z" fill="#FFFFFF" fill-opacity="0.96"/>
+  <path d="M168 232H214L234 188L264 274L286 220H344" fill="none" stroke="#0F766E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="166" y="348" width="180" height="54" rx="27" fill="#0A5C56"/>
+  <text x="256" y="386" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="34" fill="#FFFFFF" letter-spacing="4">722</text>
+</svg>

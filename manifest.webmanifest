@@ -1,0 +1,19 @@
+{
+  "name": "722 血壓日記 — 居家血壓記錄小幫手",
+  "short_name": "722血壓日記",
+  "description": "專為病人設計的 722 原則居家血壓記錄工具：連續 7 天、早晚 2 回、每回量 2 次間隔 1 分鐘，支援免登入本機儲存與回診醫師報表。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F8F7",
+  "theme_color": "#0F766E",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
