@@ -2298,7 +2298,7 @@
 
       <ul style="margin:0 0 14px; padding-left:20px; font-size:0.88rem; color:var(--text-secondary);">
         <li><strong>早上</strong>：起床後 1 小時內、先排尿、<strong>吃早餐前、服藥前</strong>量測。</li>
-        <li><strong>晚上</strong>：睡前量測，避開剛洗熱水澡、運動、喝茶／咖啡後 30 分鐘內。</li>
+        <li><strong>晚上</strong>：睡前 1 小時內量測，避開剛洗熱水澡、運動、喝茶／咖啡後 30 分鐘內。</li>
         <li><strong>正確姿勢</strong>：靜坐休息 5 分鐘、背部有靠、雙腳平放不翹腳、壓脈帶與心臟同高。</li>
       </ul>
 
@@ -2312,9 +2312,10 @@
           <tr><td><span class="badge badge-elevated">血壓偏高</span></td><td class="tabular">120 – 129</td><td class="tabular">且 &lt; 80</td></tr>
           <tr><td><span class="badge badge-stage1">第一期高血壓</span></td><td class="tabular">130 – 139</td><td class="tabular">或 80 – 89</td></tr>
           <tr><td><span class="badge badge-stage2">第二期高血壓</span></td><td class="tabular">≥ 140</td><td class="tabular">或 ≥ 90</td></tr>
-          <tr><td><span class="badge badge-crisis">極高警示</span></td><td class="tabular">≥ 180</td><td class="tabular">或 ≥ 120</td></tr>
         </tbody>
       </table>
+      <p style="margin:6px 0 4px; font-size:0.8rem; color:var(--text-secondary);">出處：<a href="https://www.tsoc.org.tw/upload/journal/1/20220531/acs-38-225.pdf" target="_blank" rel="noopener">2022 台灣心臟學會／台灣高血壓學會高血壓治療指引</a>。是否為高血壓要看 722 平均值，由醫師判斷。</p>
+      <p style="margin:0 0 14px; font-size:0.86rem;"><strong>安全提醒（非學會分級）</strong>：高壓達 180 或低壓達 120 以上，請休息 5 分鐘再量；仍然很高請立即就醫。有胸痛、呼吸困難、劇烈頭痛、單側無力或說話不清，直接撥打 119。參考：<a href="https://medlineplus.gov/highbloodpressure.html" target="_blank" rel="noopener">MedlinePlus（英文）</a>。</p>
 
       <h3 style="margin:0 0 6px; font-size:0.98rem;">把本工具加到手機桌面（像 App 一樣用）</h3>
       <div style="background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:12px; font-size:0.86rem; margin-bottom:10px; color:var(--text-secondary);">
@@ -2521,23 +2522,23 @@
         if (sys >= 140 || dia >= 90) {
           return {
             key: 'stage2',
-            label: '第二期高血壓',
+            label: '第二期範圍',
             badgeClass: 'badge-stage2',
             alertClass: 'alert-stage2',
             isHigh: true,
             title: '血壓偏高（達第二期高血壓範圍）',
-            advice: '本次血壓高於台灣居家標準（130/80 mmHg）。請規律服藥、減少鹽分攝取，並持續依 722 原則完整記錄，回診時將報告帶給醫師評估是否需調整治療。若有不適請提早就醫。'
+            advice: '本次血壓高於台灣居家標準（130/80 mmHg）。請規律服藥、減少鹽分攝取，並持續依 722 原則完整記錄，回診時將報告帶給醫師評估是否需調整治療。是否為高血壓要看 722 平均值，由醫師判斷。若有不適請提早就醫。'
           };
         }
         if (sys >= 130 || dia >= 80) {
           return {
             key: 'stage1',
-            label: '第一期高血壓',
+            label: '第一期範圍',
             badgeClass: 'badge-stage1',
             alertClass: 'alert-stage1',
             isHigh: true,
             title: '血壓略高（達居家高血壓標準 ≥ 130/80）',
-            advice: '依台灣高血壓學會標準，居家血壓建議控制在 130/80 mmHg 以下。請持續記錄連續 7 天早晚血壓，回診時與醫師討論日常飲食與用藥狀況。'
+            advice: '依台灣高血壓學會標準，居家血壓建議控制在 130/80 mmHg 以下。請持續記錄連續 7 天早晚血壓，回診時與醫師討論日常飲食與用藥狀況。是否為高血壓要看 722 平均值，由醫師判斷。'
           };
         }
         if (sys < 90 || dia < 60) {
@@ -2547,7 +2548,7 @@
             badgeClass: 'badge-low',
             alertClass: 'alert-low',
             isHigh: false,
-            title: '血壓偏低提醒（< 90/60 mmHg）',
+            title: '血壓偏低提醒（< 90/60 mmHg，一般提醒，非學會分級）',
             advice: '本次血壓偏低。若沒有任何不適可先觀察；若出現頭暈、站起來眼前發黑、冒冷汗或倦怠，請先坐下或平躺休息、避免突然起身，並在回診時告知醫師評估用藥劑量。'
           };
         }
@@ -2939,7 +2940,7 @@
               '壓脈帶綁在上臂（不隔厚衣），與心臟同高'
             ]
           : [
-              '準備睡前量測，30 分鐘內未洗熱水澡、運動、喝茶或咖啡',
+              '睡前 1 小時內量測，30 分鐘內未洗熱水澡、運動、喝茶或咖啡',
               '已安靜坐著休息 5 分鐘，背部有靠、雙腳平放不翹腳',
               '壓脈帶綁在上臂，與心臟同高，量測時不說話'
             ];
